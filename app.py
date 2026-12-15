@@ -982,19 +982,19 @@ class DayFlowApp:
                      font=self.F(size, True)).place(relx=0.5, rely=0.5, anchor="center")
         return tile_f
 
-    def _asset_path(self, filename):
+    def _asset_path(self, *parts):
         """Resolve an asset path that works both from source and from a PyInstaller bundle."""
         try:
             base = sys._MEIPASS  # bundled exe: assets extracted here
         except AttributeError:
             base = os.path.dirname(os.path.abspath(__file__))
-        return os.path.join(base, filename)
+        return os.path.join(base, *parts)
 
     def set_window_icon(self):
         """Load DayFlow.ico / DayFlow_32.png as the window icon for taskbar + titlebar."""
         p = self.p
-        ico = self._asset_path("DayFlow.ico")
-        png32 = self._asset_path("DayFlow_32.png")
+        ico = self._asset_path("assets", "icons", "DayFlow.ico")
+        png32 = self._asset_path("assets", "images", "DayFlow_32.png")
         try:
             if os.path.exists(ico):
                 self.root.iconbitmap(ico)
@@ -1024,7 +1024,7 @@ class DayFlowApp:
 
     def _load_logo_image(self, size):
         """Return a tk.PhotoImage of the DayFlow logo at the given pixel size, or None."""
-        path = self._asset_path(f"DayFlow_{size}.png")
+        path = self._asset_path("assets", "images", f"DayFlow_{size}.png")
         if not os.path.exists(path):
             return None
         try:

@@ -8,6 +8,6 @@ python app.py
 
 ## Build a Standalone Windows .exe
 ```bash
-pyinstaller --noconfirm --onefile --windowed --name DayFlowAI app.py
+pyinstaller --noconfirm DayFlowAI.spec
 ```
-The `.exe` will appear in `dist/DayFlowAI.exe`.
+The `.exe` will appear in `dist/DayFlow.exe`. Image assets are stored in `assets/images/` and the application icon in `assets/icons/`.
